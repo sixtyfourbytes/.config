@@ -203,6 +203,11 @@ bindsym $mod+b bar mode toggle
 bindsym XF86MonBrightnessUp exec xbacklight -inc 5 && dunstify $(xbacklight -get | awk '{print int($1+0.5)}') # increase screen brightness
 bindsym XF86MonBrightnessDown exec xbacklight -dec 5 && dunstify $(xbacklight -get | awk '{print int($1+0.5)}') # decrease screen brightness
 
+# Earbuds
+# bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+# bindsym XF86AudioNext exec --no-startup-id playerctl next
+# bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+
 # Suspend
 bindsym $mod+Shift+period exec shutdown now
 bindsym $mod+Shift+comma exec systemctl suspend
@@ -222,9 +227,11 @@ exec --no-startup-id i3-msg 'exec firefox; workspace 1'
 
 exec --no-startup-id unclutter
 exec --no-startup-id redshift
-exec_always --no-startup-id nitrogen --set-auto $(find ~/Pictures/Wallpapers -type f -print0 | shuf -z -n 1 | xargs)
+exec_always --no-startup-id nitrogen --set-auto --head=0 $(find ~/Pictures/Wallpapers -type f -print0 | shuf -z -n 1 | xargs)
+exec_always --no-startup-id nitrogen --set-auto --head=1 $(find ~/Pictures/Wallpapers -type f -print0 | shuf -z -n 1 | xargs)
 exec_always --no-startup-id dunst -conf ~/.config/dunst/dunstrc
 exec_always --no-startup-id picom
+exec_always --no-startup-id ~/.config/layout.sh
 
 
 # css

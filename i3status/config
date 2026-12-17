@@ -50,7 +50,7 @@ battery all {
 
 tztime calcutta {
         format = "󰸗 %m-%d 󱑁 %H:%M"
-        timezone = "Asia/Dubai"
+        timezone = "Asia/Kolkata"
         # hide_if_equals_localtime = true
 }
 
